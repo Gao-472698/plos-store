@@ -1,0 +1,48 @@
+name: fetch-packages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/fetch-packages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download .plp packages
+        run: |
+          set -euo pipefail
+          mkdir -p packages
+          curl -fsSL -o packages/browser.plp "https://aka.doubaocdn.com/s/prEnwaUXhm"
+          curl -fsSL -o packages/code.plp "https://aka.doubaocdn.com/s/2scja29y4U"
+          curl -fsSL -o packages/music.plp "https://aka.doubaocdn.com/s/0qHonTCvx1"
+
+      - name: Verify sha256/size against index.json
+        run: |
+          python3 - <<'PY'
+          import json, hashlib
+          idx = json.load(open("index.json", encoding="utf-8"))
+          for p in idx["plugins"]:
+              path = f"packages/{p['id']}.plp"
+              data = open(path, "rb").read()
+              assert len(data) == p["size"], f"size mismatch: {p['id']}"
+              assert hashlib.sha256(data).hexdigest() == p["sha256"], f"sha256 mismatch: {p['id']}"
+              print("ok", p["id"], len(data), p["sha256"][:12])
+          PY
+
+      - name: Commit packages
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add packages/*.plp
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "商店：提交 browser/code/music 三个 .plp 应用包"
+          git push
