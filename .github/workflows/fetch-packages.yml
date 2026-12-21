@@ -16,26 +16,24 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Download .plp packages
+      - name: Download new .plp packages
         run: |
           set -euo pipefail
           mkdir -p packages
-          curl -fsSL -o packages/browser.plp "https://aka.doubaocdn.com/s/prEnwaUXhm"
-          curl -fsSL -o packages/code.plp "https://aka.doubaocdn.com/s/2scja29y4U"
-          curl -fsSL -o packages/music.plp "https://aka.doubaocdn.com/s/0qHonTCvx1"
+          curl -fsSL -o packages/dsh.plp "https://aka.doubaocdn.com/s/ZZdYa3TeU0"
+          curl -fsSL -o packages/code-server.plp "https://aka.doubaocdn.com/s/J687s3yXFq"
+          curl -fsSL -o packages/termux-compat.plp "https://aka.doubaocdn.com/s/XXiVPtrynx"
+          curl -fsSL -o packages/tools.plp "https://aka.doubaocdn.com/s/cYGRKLbgav"
+          curl -fsSL -o packages/webterm.plp "https://aka.doubaocdn.com/s/aq7xAeKsrO"
 
-      - name: Verify sha256/size against index.json
+      - name: Verify sha256
         run: |
-          python3 - <<'PY'
-          import json, hashlib
-          idx = json.load(open("index.json", encoding="utf-8"))
-          for p in idx["plugins"]:
-              path = f"packages/{p['id']}.plp"
-              data = open(path, "rb").read()
-              assert len(data) == p["size"], f"size mismatch: {p['id']}"
-              assert hashlib.sha256(data).hexdigest() == p["sha256"], f"sha256 mismatch: {p['id']}"
-              print("ok", p["id"], len(data), p["sha256"][:12])
-          PY
+          set -euo pipefail
+          echo "f1d4667c0ea6e14cb501e67fb5a5f9fab629b4e7531fd60a26bdc3a6f6a5eb16  packages/dsh.plp" | sha256sum -c -
+          echo "059d1808598c65ff18b2ab272d932da50a9ff3b1efa32961fa9d3a095f3deeab  packages/code-server.plp" | sha256sum -c -
+          echo "f673edba34a0fbbbd84f5f2c501e6e1208137c7ceb997c22730fc6b06ab99481  packages/termux-compat.plp" | sha256sum -c -
+          echo "b5701cc9de19990e66374421745f880cb61376ce61d8b0743a43b6997f8ee60a  packages/tools.plp" | sha256sum -c -
+          echo "5e33c3e397193b14b3c26f53e7a07e7278de18ee168d59b5f4cd041eba88d6a6  packages/webterm.plp" | sha256sum -c -
 
       - name: Commit packages
         run: |
@@ -44,5 +42,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add packages/*.plp
           if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
-          git commit -m "商店：提交 browser/code/music 三个 .plp 应用包"
+          git commit -m "商店：上架 dsh / code-server / termux-compat / tools / webterm 的签名 .plp"
           git push
