@@ -5,7 +5,7 @@
     {
       "id": "browser",
       "version": "2.1.0",
-      "url": "https://testingcf.jsdelivr.net/gh/Gao-472698/plos-store@main/packages/browser.plp",
+      "url": "https://testingcf.jsdelivr.net/gh/Gao-472698/plos-store@7c55036ae7d95bdd55944236c3e2c1a6ba4c7b2b/packages/browser.plp",
       "sha256": "55080d67b3015397f63eb75582f00c90aef9892af75396d1c2b2a780a254be34",
       "size": 24311,
       "key_id": "plos-official",
@@ -15,7 +15,7 @@
     {
       "id": "code",
       "version": "3.0.0",
-      "url": "https://testingcf.jsdelivr.net/gh/Gao-472698/plos-store@main/packages/code.plp",
+      "url": "https://testingcf.jsdelivr.net/gh/Gao-472698/plos-store@7c55036ae7d95bdd55944236c3e2c1a6ba4c7b2b/packages/code.plp",
       "sha256": "1d60e433527691c8a71de3de8beb7b07695075799fa1a9349c35e2ac254c5356",
       "size": 33989,
       "key_id": "plos-official",
@@ -25,7 +25,7 @@
     {
       "id": "music",
       "version": "2.0.0",
-      "url": "https://testingcf.jsdelivr.net/gh/Gao-472698/plos-store@main/packages/music.plp",
+      "url": "https://testingcf.jsdelivr.net/gh/Gao-472698/plos-store@7c55036ae7d95bdd55944236c3e2c1a6ba4c7b2b/packages/music.plp",
       "sha256": "aa9527a32c1dc2ee778e1d04728be301a3f8ce58749219fd6ed92a28ba897408",
       "size": 25460,
       "key_id": "plos-official",
@@ -35,5 +35,5 @@
   ],
   "key_id": "plos-official",
   "alg": "ES256",
-  "sig": "MEQCIBfYwVmt9uiG0L7CY4Qg5L+SVPHbbj59sfSWpjgXcMo6AiB6N+uh825m5ownIXQ3/6pdPlah/fJCGoqhGreV3/5IKA=="
+  "sig": "MEYCIQCvIGNnu5cHZYR1KGuOt4YqBzZ9MZtcx4hiPP6ZSVuwtwIhANimuarld34uC5P2idHAkv5mc3ATZ5fyECOnM+DCQilj"
 }
