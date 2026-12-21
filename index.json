@@ -10,7 +10,9 @@
       "size": 24311,
       "key_id": "plos-official",
       "name": "浏览器",
-      "description": "多标签浏览网页，支持桌面版网页和 Plos 私有下载。"
+      "description": "多标签浏览网页，支持桌面版网页和 Plos 私有下载。",
+      "kind": "app",
+      "category": "工具"
     },
     {
       "id": "code",
@@ -20,7 +22,33 @@
       "size": 33989,
       "key_id": "plos-official",
       "name": "Ploscode",
-      "description": "为工作区编写代码。支持语法高亮、查找替换和撤销重做。"
+      "description": "为工作区编写代码。支持语法高亮、查找替换和撤销重做。",
+      "kind": "app",
+      "category": "开发"
+    },
+    {
+      "id": "code-server",
+      "version": "4.150.0",
+      "url": "https://testingcf.jsdelivr.net/gh/Gao-472698/plos-store@e5232426db75414c76918b0699f5f6757fd87869/packages/code-server.plp",
+      "sha256": "059d1808598c65ff18b2ab272d932da50a9ff3b1efa32961fa9d3a095f3deeab",
+      "size": 711,
+      "key_id": "plos-official",
+      "name": "Code Server",
+      "description": "在 Plos 内打开完整的网页开发环境。独立于轻量编辑器 Ploscode。",
+      "kind": "plugin",
+      "category": "开发"
+    },
+    {
+      "id": "dsh",
+      "version": "0.3.0-rc.3",
+      "url": "https://testingcf.jsdelivr.net/gh/Gao-472698/plos-store@e5232426db75414c76918b0699f5f6757fd87869/packages/dsh.plp",
+      "sha256": "f1d4667c0ea6e14cb501e67fb5a5f9fab629b4e7531fd60a26bdc3a6f6a5eb16",
+      "size": 741,
+      "key_id": "plos-official",
+      "name": "DeepSeek Harness",
+      "description": "在独立工作区使用 DeepSeek Harness。首次安装会下载 Node.js 和 DSH。",
+      "kind": "app",
+      "category": "AI"
     },
     {
       "id": "music",
@@ -30,10 +58,48 @@
       "size": 25460,
       "key_id": "plos-official",
       "name": "PlosMusic",
-      "description": "播放工作区和下载目录中的音乐，支持歌词、队列和专辑封面。"
+      "description": "播放工作区和下载目录中的音乐，支持歌词、队列和专辑封面。",
+      "kind": "app",
+      "category": "影音"
+    },
+    {
+      "id": "termux-compat",
+      "version": "1.0.0",
+      "url": "https://testingcf.jsdelivr.net/gh/Gao-472698/plos-store@e5232426db75414c76918b0699f5f6757fd87869/packages/termux-compat.plp",
+      "sha256": "f673edba34a0fbbbd84f5f2c501e6e1208137c7ceb997c22730fc6b06ab99481",
+      "size": 866,
+      "key_id": "plos-official",
+      "name": "Termux 兼容命令",
+      "description": "在 Linux 终端使用兼容命令。访问手机功能需单独开启桥接。",
+      "kind": "plugin",
+      "category": "系统能力"
+    },
+    {
+      "id": "tools",
+      "version": "1.0",
+      "url": "https://testingcf.jsdelivr.net/gh/Gao-472698/plos-store@e5232426db75414c76918b0699f5f6757fd87869/packages/tools.plp",
+      "sha256": "b5701cc9de19990e66374421745f880cb61376ce61d8b0743a43b6997f8ee60a",
+      "size": 715,
+      "key_id": "plos-official",
+      "name": "命令行工具",
+      "description": "使用 Vim 编辑文件，用 tmux 保留会话，查看进程和资源占用。",
+      "kind": "plugin",
+      "category": "开发"
+    },
+    {
+      "id": "webterm",
+      "version": "1.7.4",
+      "url": "https://testingcf.jsdelivr.net/gh/Gao-472698/plos-store@e5232426db75414c76918b0699f5f6757fd87869/packages/webterm.plp",
+      "sha256": "5e33c3e397193b14b3c26f53e7a07e7278de18ee168d59b5f4cd041eba88d6a6",
+      "size": 713,
+      "key_id": "plos-official",
+      "name": "网页终端",
+      "description": "在 Plos 内提供可选的网页终端服务，默认仅在本机监听。",
+      "kind": "plugin",
+      "category": "开发"
     }
   ],
   "key_id": "plos-official",
   "alg": "ES256",
-  "sig": "MEYCIQCvIGNnu5cHZYR1KGuOt4YqBzZ9MZtcx4hiPP6ZSVuwtwIhANimuarld34uC5P2idHAkv5mc3ATZ5fyECOnM+DCQilj"
+  "sig": "MEUCICjqyei3fYFGoSbaXW81YPbwkqO7ZfT8ezD1escYXdy0AiEA9nBVKwoAEjYmpQ3E8vM1XnF+2abvdykkZEYBWG1XD+o="
 }
