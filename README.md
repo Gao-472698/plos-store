@@ -1,18 +1,22 @@
 # Plos Store
 
-Plos 远程商店源。只放商店元数据和 `.plp` 应用包，不放源码。
+Plos 远程商店源。只放商店元数据和 `.plp` 包，不放源码。
 
 ## 目录结构
 
 | 路径 | 说明 |
 | --- | --- |
-| `index.json` | 已签名商店清单（ES256 / plos-official）：id / 版本 / 大小 / SHA-256 / 下载地址 / 名称 / 描述 |
-| `packages/<id>.plp` | 应用包（browser、code、music） |
+| `index.json` | 已签名商店清单（ES256 / plos-official）：id / 版本 / 大小 / SHA-256 / 下载地址 / 名称 / 描述 / kind / category |
+| `packages/*.plp` | 8 个官方条目：应用 browser、code、music、dsh；插件 code-server、termux-compat、tools、webterm |
+
+- 应用（`kind: app`）：browser / code / music 是 DEX 应用包，由 `PlosCatalog` 从远程 `packages/` 拉取、按 APK 内置 `catalog.json` 摘要校验后加载；dsh 是安装型应用。
+- 插件（`kind: plugin`）：code-server、tools、webterm 由容器内安装任务（`install-component.sh`）完成；termux-compat 为内置命令别名插件。这 5 个的 `.plp` 是带 `plugin.sig` 的签名清单包，供远程索引与完整性校验。
 
 ## 下载地址（commit 固定，不可变缓存）
 
-- 索引：`https://testingcf.jsdelivr.net/gh/Gao-472698/plos-store@e95c69b231b0b9838eb5399eed1f7302aa1450e4/index.json`
-- 应用包：`https://testingcf.jsdelivr.net/gh/Gao-472698/plos-store@7c55036ae7d95bdd55944236c3e2c1a6ba4c7b2b/packages/<id>.plp`
+- 索引：`https://testingcf.jsdelivr.net/gh/Gao-472698/plos-store@a1a76cb633e880161392796342b32938cd5bf2b6/index.json`
+- 新增 5 个包：`https://testingcf.jsdelivr.net/gh/Gao-472698/plos-store@e5232426db75414c76918b0699f5f6757fd87869/packages/<id>.plp`
+- 旧 3 个应用包：`https://testingcf.jsdelivr.net/gh/Gao-472698/plos-store@7c55036ae7d95bdd55944236c3e2c1a6ba4c7b2b/packages/<id>.plp`
 - 备用：`fastly.jsdelivr.net`、`gcore.jsdelivr.net`（同路径），以及 `gh-proxy.com/https://raw.githubusercontent.com/Gao-472698/plos-store/main/packages/<id>.plp`
 
 ## 信任模型
